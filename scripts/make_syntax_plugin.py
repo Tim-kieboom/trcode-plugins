@@ -229,6 +229,22 @@ def fit_to_grammar(pattern, vocabulary):
     return pattern
 
 
+GENERIC_VARIABLE = re.compile(r"(?:;[^\n]*\n\s*)*\((?:identifier|simple_identifier|name|variable_name|word)\)\s*@variable")
+
+
+def reads_last_wins(patterns):
+    """True when the query is written for Neovim (the last of two patterns on the same text
+    wins): its catch-all `(identifier) @variable` comes before the functions it must lose to.
+    A tree-sitter query written for the first to win has the catch-all after them."""
+    generic = [i for i, p in enumerate(patterns) if GENERIC_VARIABLE.fullmatch(p.strip())]
+    if not generic:
+        return True
+    functions = [i for i, p in enumerate(patterns) if "@function" in p]
+    before = sum(1 for i in functions if i < generic[0])
+    after = sum(1 for i in functions if i > generic[0])
+    return after >= before
+
+
 def convert_query(texts, spec_query, vocabulary):
     """The manifest's `highlights` text, and the notes about what was changed or is not colored.
 
@@ -242,7 +258,13 @@ def convert_query(texts, spec_query, vocabulary):
     patterns = [p for p in patterns if not any(d in p for d in drop)]
     notes, unusable, trimmed = [], [], 0
     converted = []
-    for pattern in reversed(patterns):
+    reverse = spec_query.get("reverse")
+    if reverse is None:
+        reverse = reads_last_wins(patterns)
+        if not reverse:
+            notes.append("the grammar's query is already written for the first pattern to win (its generic @variable comes after "
+                         "the functions), so its order is kept; set `reverse` in [query] to change that")
+    for pattern in (reversed(patterns) if reverse else patterns):
         pattern = pattern.replace("#lua-match?", "#match?").replace("#vim-match?", "#match?")
         for old, new in rename.items():
             pattern = re.sub(r"@" + re.escape(old) + r"(?![\w.\-])", "@" + new, pattern)
@@ -397,8 +419,8 @@ extensions = [{exts}]
     else:
         head += f"# The query is the grammar's own ({own}).\n"
     head += f"""\
-# The patterns are in the opposite order of the grammar's file: TerminalCode takes the first of two
-# patterns on the same text, and that file is written for the last (as Neovim and Zed take it).
+# The patterns are in the order TerminalCode needs: it takes the first of two patterns on the same
+# text. A grammar's file written for the last (as Neovim and Zed take it) is reversed.
 highlights = '''
 {body}
 '''
@@ -458,7 +480,7 @@ The grammar and the query are those of [{owner_repo}]({url}) at {tag} ({commit})
 ```
 
 {notes + chr(10) + chr(10) if notes else ''}A new version of the grammar needs a new `version` in `manifest.toml` and a release (the module is the file the
-installer checks). The query is copied into the manifest with its patterns in the opposite order (TerminalCode takes the first of two patterns on the same text; the grammar's file is written for the last).
+installer checks). The query is copied into the manifest in the order TerminalCode needs (it takes the first of two patterns on the same text; a grammar's file written for the last is reversed).
 This plugin is made by `scripts/make_syntax_plugin.py` of [trcode-plugins](https://github.com/Tim-kieboom/trcode-plugins) from `syntax/{key}.toml`.
 
 ## Licence

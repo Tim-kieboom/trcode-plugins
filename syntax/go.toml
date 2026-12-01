@@ -4,6 +4,7 @@ description = "Syntax highlighting for Go"
 tags = ["syntax", "go"]
 extensions = ["go"]
 comment = "//"
+version = "0.0.2"
 
 [grammar]
 repo = "tree-sitter/tree-sitter-go"

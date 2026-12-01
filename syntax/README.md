@@ -37,6 +37,7 @@ patch = "patches/xml-scanner.patch"   # applied with `patch -p1` in `dir` before
 
 [query]
 files = ["queries/highlights.scm"]    # in the grammar's repository
+reverse = true                        # reverse the pattern order (default: decided from the query, see below)
 rename = { "tag" = "type" }           # capture names to change, on top of the old Neovim names the script
                                       # maps itself (conditional, repeat, parameter, ...)
 drop = ["\"$\" @operator"]            # patterns that contain this text are left out
@@ -50,8 +51,10 @@ files = ["queries/highlights.scm"]
 
 ## What the script changes in a query
 
-- The patterns are put in the opposite order: the editor takes the first of two patterns on the same text, and the
-  grammars' files are written for the last (Neovim, Zed).
+- The patterns are put in the opposite order: the editor takes the first of two patterns on the same text, and most
+  grammars' files are written for the last (Neovim, Zed). Some are written for the first (tree-sitter-go: its
+  `(identifier) @variable` comes after the functions): the script looks at where that catch-all is and keeps such a
+  file's order. `reverse = true` or `false` in `[query]` overrides it.
 - `#lua-match?` and `#vim-match?` become `#match?`; the editor ignores any other predicate it does not know, so its
   pattern would match too much (the script warns). Patterns that need `locals` (`#is-not? local`) are dropped.
 - Old capture names become the ones the themes color (`@conditional` is `@keyword.control`, `@parameter` is
