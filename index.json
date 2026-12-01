@@ -588,6 +588,20 @@
       ]
     },
     {
+      "id": "go-syntax",
+      "name": "Go",
+      "description": "Syntax highlighting for Go (.go): the tree-sitter grammar and query; a language and no code",
+      "version": "0.0.2",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-go-syntax/releases/download/v0.0.2/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-go-syntax/releases/download/v0.0.2/go.wasm",
+      "sha256": "67ce27e47ef3781da696f5773f10887af8ef3ea5556fe4fdfde13017e86478ff",
+      "abi": "1.12",
+      "tags": [
+        "syntax",
+        "go"
+      ]
+    },
+    {
       "id": "java-syntax",
       "name": "Java",
       "description": "Syntax highlighting for Java (.java): the tree-sitter grammar and query; a language and no code",
