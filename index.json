@@ -630,6 +630,20 @@
       ]
     },
     {
+      "id": "csharp-syntax",
+      "name": "C#",
+      "description": "Syntax highlighting for C# (.cs, .csx): the tree-sitter grammar and query; a language and no code",
+      "version": "0.0.2",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-csharp-syntax/releases/download/v0.0.2/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-csharp-syntax/releases/download/v0.0.2/csharp.wasm",
+      "sha256": "d081dd4c14b2b50be241ccfb5023c408e068f794f71f35cca7286eff376f33bd",
+      "abi": "1.12",
+      "tags": [
+        "syntax",
+        "c#"
+      ]
+    },
+    {
       "id": "yaml-syntax",
       "name": "YAML",
       "description": "Syntax highlighting for YAML (.yml, . yaml): the tree-sitter grammar and query; a language and no code",
@@ -707,6 +721,20 @@
       "manifest": "https://github.com/Tim-kieboom/trcode-plugin-swift-syntax/releases/download/v0.0.1/manifest.toml",
       "module": "https://github.com/Tim-kieboom/trcode-plugin-swift-syntax/releases/download/v0.0.1/swift.wasm",
       "sha256": "87d42706536e9d98cb1194154ca919d8b24cbf79f93738110edf8c50cc2aa55d",
+      "abi": "1.12",
+      "tags": [
+        "syntax",
+        "swift"
+      ]
+    },
+    {
+      "id": "swift-syntax",
+      "name": "Swift",
+      "description": "Syntax highlighting for Swift (.swift): the tree-sitter grammar and query; a language and no code",
+      "version": "0.0.2",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-swift-syntax/releases/download/v0.0.2/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-swift-syntax/releases/download/v0.0.2/swift.wasm",
+      "sha256": "c4e8608b4d37f4d2f8d4de3ae6d7cd32fae2fa691540de49d9f82e7c5960552b",
       "abi": "1.12",
       "tags": [
         "syntax",
