@@ -4,8 +4,13 @@ description = "Syntax highlighting for C#"
 tags = ["syntax", "c#"]
 extensions = ["cs", "csx"]
 comment = "//"
+version = "0.0.2"
 
 readme_notes = "The module is large (about 7 MB), so a C# file takes a moment (about 0.15 s on a laptop) to set up when it is opened."
 [grammar]
 repo = "tree-sitter/tree-sitter-c-sharp"
 tag = "latest"
+
+[query]
+# a call of a function by its bare name, as in `Helper(x)`: the grammar only colors `a.M(x)`
+before = "(invocation_expression function: (identifier) @function)"

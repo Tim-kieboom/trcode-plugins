@@ -4,9 +4,19 @@ description = "Syntax highlighting for Swift"
 tags = ["syntax", "swift"]
 extensions = ["swift"]
 comment = "//"
+version = "0.0.2"
 
 [grammar]
 repo = "alex-pinkus/tree-sitter-swift"
 tag = "latest"
 generate = true
 patch = "patches/swift-scanner.patch"
+
+[query]
+# the grammar parses `a + helper(5)` as `(a + helper)(5)`, so the function is the right side of
+# the operator; and the same for the other operators
+before = """
+(call_expression
+  (_ rhs: (simple_identifier) @function.call)
+  (call_suffix))
+"""
