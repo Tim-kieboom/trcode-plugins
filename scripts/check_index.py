@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks index.json the way TerminalCode reads it: the format, every entry's fields,
-the hosts the URLs point at and, with --download, that each module has the SHA-256
+the hosts the URLs point at, the bundles and, with --download, that each module has the SHA-256
 the entry promises."""
 
 import hashlib
@@ -30,8 +30,84 @@ TAGS = {
 }
 
 
-def problems(index, download):
+def bundle_problems(index):
+    """The `bundles` of the index: a language's plugins that the plugin manager installs together
+    (a name, and the ids of two or more plugins of the index; the editor forgets the bundle once
+    the members are installed). A bundle id is not the id of a plugin."""
+    bundles = index.get("bundles", [])
+    if not isinstance(bundles, list):
+        return ["`bundles` is not a list"]
+    plugins = {entry.get("id") for entry in index.get("plugins", [])}
     found = []
+    seen = set()
+    for n, bundle in enumerate(bundles):
+        if not isinstance(bundle, dict):
+            found.append(f"bundle #{n} is not an object")
+            continue
+        name = f"bundle {bundle.get('id', f'#{n}')}"
+        for key in ("id", "name"):
+            if not isinstance(bundle.get(key), str) or not bundle[key]:
+                found.append(f"{name}: `{key}` is missing")
+        if "description" in bundle and not isinstance(bundle["description"], str):
+            found.append(f"{name}: `description` is not text")
+        bundle_id = bundle.get("id")
+        if isinstance(bundle_id, str) and bundle_id:
+            if not ID.match(bundle_id):
+                found.append(f"{name}: the id is not lower case letters, digits, - and _")
+            if bundle_id in plugins:
+                found.append(f"{name}: the id is the id of a plugin")
+            if bundle_id in seen:
+                found.append(f"{name}: listed twice")
+            seen.add(bundle_id)
+        members = bundle.get("members")
+        if not isinstance(members, list) or not all(isinstance(m, str) for m in members):
+            found.append(f"{name}: `members` is not a list of plugin ids")
+            continue
+        if len(set(members)) != len(members):
+            found.append(f"{name}: a member is listed twice")
+        if len(set(members)) < 2:
+            found.append(f"{name}: a bundle has two or more members (one plugin is a plain row)")
+        for member in members:
+            if member not in plugins:
+                found.append(f"{name}: member `{member}` is not a plugin of the index")
+    found.extend(languages_without_a_bundle(index))
+    return found
+
+
+# Tags that say what a plugin is, not which language it is for (the editor's `Kind::Purpose`).
+PURPOSES = {"syntax", "git", "test", "language-server", "debugger"}
+
+
+def languages_without_a_bundle(index):
+    """A language with two or more plugins has a bundle that has them all, so that the manager
+    offers them together (a plugin is added to a language's bundle when it is added to the
+    index). The plugins of a language are those tagged with it, and the tester of the Tests
+    pane (a `test` plugin for no language) when a test adapter is tagged with it."""
+    plugins = {}
+    for entry in index.get("plugins", []):
+        plugins.setdefault(entry.get("id"), set()).update(entry.get("tags", []))
+    testers = {i for i, tags in plugins.items() if "test" in tags and not tags - PURPOSES}
+    languages = {tag for tags in plugins.values() for tag in tags - PURPOSES}
+    bundled = [
+        set(bundle.get("members", []))
+        for bundle in index.get("bundles", [])
+        if isinstance(bundle, dict) and isinstance(bundle.get("members"), list)
+    ]
+    found = []
+    for language in sorted(languages):
+        wanted = {i for i, tags in plugins.items() if language in tags}
+        if any("test" in plugins[i] for i in wanted):
+            wanted |= testers
+        if len(wanted) >= 2 and not any(wanted <= members for members in bundled):
+            found.append(
+                f"language {language}: {', '.join(sorted(wanted))} are not all in one bundle "
+                f"(add a bundle for them to `bundles`)"
+            )
+    return found
+
+
+def problems(index, download):
+    found = bundle_problems(index)
     if index.get("format") != FORMAT:
         found.append(f"format must be {FORMAT}")
     seen = set()
@@ -90,7 +166,10 @@ def main():
     found = problems(index, download)
     for line in found:
         print(f"error: {line}")
-    print(f"{len(index.get('plugins', []))} plugins, {len(found)} problems")
+    print(
+        f"{len(index.get('plugins', []))} plugins, {len(index.get('bundles', []))} bundles, "
+        f"{len(found)} problems"
+    )
     sys.exit(1 if found else 0)
 
 

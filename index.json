@@ -1,5 +1,36 @@
 {
   "format": 1,
+  "bundles": [
+    {
+      "id": "go",
+      "name": "Go bundle",
+      "description": "Syntax, tests and debugger for Go",
+      "members": [
+        "go-syntax",
+        "go-adapter",
+        "go-debug",
+        "test-ui"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python bundle",
+      "description": "Syntax and debugger for Python",
+      "members": [
+        "python-syntax",
+        "python-debug"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust bundle",
+      "description": "Tests for Rust (the syntax and the debugger come with the editor)",
+      "members": [
+        "rust-adapter",
+        "test-ui"
+      ]
+    }
+  ],
   "plugins": [
     {
       "id": "git",
