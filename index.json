@@ -11,6 +11,15 @@
       ]
     },
     {
+      "id": "csharp",
+      "name": "C# bundle",
+      "description": "Syntax and debugger for C#",
+      "members": [
+        "csharp-syntax",
+        "csharp-debug"
+      ]
+    },
+    {
       "id": "go",
       "name": "Go bundle",
       "description": "Syntax, tests and debugger for Go",
@@ -984,6 +993,21 @@
         "c++"
       ],
       "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-c-debug/v0.1.0/README.md"
+    },
+    {
+      "id": "csharp-debug",
+      "name": "C# Debugger",
+      "description": "Debugs C# programs with netcoredbg: builds the project of the file in front with dotnet and stops at your breakpoints",
+      "version": "0.1.0",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-csharp-debug/releases/download/v0.1.0/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-csharp-debug/releases/download/v0.1.0/csharp_debug.wasm",
+      "sha256": "4c2d3f97c941c50aa644835b611a2a4de371c18b6b4b3850c2b1e1ad583ade8e",
+      "abi": "1.16",
+      "tags": [
+        "debugger",
+        "c#"
+      ],
+      "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-csharp-debug/v0.1.0/README.md"
     }
   ]
 }
