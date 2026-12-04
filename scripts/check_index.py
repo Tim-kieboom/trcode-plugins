@@ -23,7 +23,7 @@ REQUIRED = ["id", "name", "version", "manifest", "module", "sha256", "abi"]
 # The tags TerminalCode knows (`src/plugins/tags.rs`): the editor leaves out any other, so a
 # plugin tagged with one would not be found by it. Keep in step with that file.
 TAGS = {
-    "syntax", "git", "test", "language-server",
+    "syntax", "git", "test", "language-server", "debugger",
     "bend", "c", "c++", "c#", "css", "dockerfile", "go", "html", "java", "javascript", "json",
     "kotlin", "lua", "markdown", "nix", "ocaml", "php", "powershell", "python", "ruby", "rust",
     "shell", "sol", "sql", "swift", "toml", "typescript", "xml", "yaml", "zig",

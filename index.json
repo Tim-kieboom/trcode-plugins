@@ -867,6 +867,21 @@
         "test"
       ],
       "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-test/v0.0.14/README.md"
+    },
+    {
+      "id": "go-debug",
+      "name": "Go Debugger",
+      "description": "Debugs Go programs and tests with delve",
+      "version": "0.1.0",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-go-debug/releases/download/v0.1.0/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-go-debug/releases/download/v0.1.0/go_debug.wasm",
+      "sha256": "1ad83625667604c3e3cd78189f5d49ec94ba05c42cea4f67ff0f38df50b96919",
+      "abi": "1.16",
+      "tags": [
+        "debugger",
+        "go"
+      ],
+      "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-go-debug/v0.1.0/README.md"
     }
   ]
 }
