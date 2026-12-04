@@ -62,5 +62,46 @@ class Bundles(unittest.TestCase):
         self.assertEqual(check_index.bundle_problems(json.loads(text)), [])
 
 
+def tagged(**ids):
+    return [{"id": name, "tags": tags} for name, tags in ids.items()]
+
+
+class Languages(unittest.TestCase):
+    def found(self, plugins, *bundles):
+        return check_index.languages_without_a_bundle({"plugins": plugins, "bundles": list(bundles)})
+
+    def test_a_language_with_one_plugin_needs_no_bundle(self):
+        self.assertEqual(self.found(tagged(zig=["syntax", "zig"])), [])
+
+    def test_a_language_with_two_plugins_needs_a_bundle_that_has_both(self):
+        plugins = tagged(**{"py-syntax": ["syntax", "python"], "py-debug": ["debugger", "python"]})
+        said = self.found(plugins)
+        self.assertEqual(len(said), 1)
+        self.assertIn("language python", said[0])
+        both = {"id": "python", "name": "P", "members": ["py-syntax", "py-debug"]}
+        self.assertEqual(self.found(plugins, both), [])
+        one = {"id": "python", "name": "P", "members": ["py-syntax", "other"]}
+        self.assertEqual(len(self.found(plugins, one)), 1)
+
+    def test_the_tester_of_the_pane_belongs_to_a_language_that_has_a_test_adapter(self):
+        plugins = tagged(**{"ui": ["test"], "rs-adapter": ["test", "rust"]})
+        self.assertEqual(len(self.found(plugins)), 1)
+        bundle = {"id": "rust", "name": "R", "members": ["rs-adapter", "ui"]}
+        self.assertEqual(self.found(plugins, bundle), [])
+
+    def test_the_tester_alone_is_no_language(self):
+        self.assertEqual(self.found(tagged(ui=["test"], other=["git"])), [])
+
+    def test_a_plugin_for_two_languages_counts_for_each(self):
+        plugins = tagged(**{"c-syntax": ["syntax", "c", "c++"], "cpp-debug": ["debugger", "c++"]})
+        said = self.found(plugins)
+        self.assertEqual(len(said), 1)
+        self.assertIn("language c++", said[0])
+
+    def test_a_bundle_that_is_missing_makes_the_whole_check_say_so(self):
+        index = {"plugins": tagged(a=["syntax", "go"], b=["debugger", "go"]), "bundles": []}
+        self.assertEqual(len(check_index.bundle_problems(index)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

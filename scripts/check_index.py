@@ -70,6 +70,39 @@ def bundle_problems(index):
         for member in members:
             if member not in plugins:
                 found.append(f"{name}: member `{member}` is not a plugin of the index")
+    found.extend(languages_without_a_bundle(index))
+    return found
+
+
+# Tags that say what a plugin is, not which language it is for (the editor's `Kind::Purpose`).
+PURPOSES = {"syntax", "git", "test", "language-server", "debugger"}
+
+
+def languages_without_a_bundle(index):
+    """A language with two or more plugins has a bundle that has them all, so that the manager
+    offers them together (a plugin is added to a language's bundle when it is added to the
+    index). The plugins of a language are those tagged with it, and the tester of the Tests
+    pane (a `test` plugin for no language) when a test adapter is tagged with it."""
+    plugins = {}
+    for entry in index.get("plugins", []):
+        plugins.setdefault(entry.get("id"), set()).update(entry.get("tags", []))
+    testers = {i for i, tags in plugins.items() if "test" in tags and not tags - PURPOSES}
+    languages = {tag for tags in plugins.values() for tag in tags - PURPOSES}
+    bundled = [
+        set(bundle.get("members", []))
+        for bundle in index.get("bundles", [])
+        if isinstance(bundle, dict) and isinstance(bundle.get("members"), list)
+    ]
+    found = []
+    for language in sorted(languages):
+        wanted = {i for i, tags in plugins.items() if language in tags}
+        if any("test" in plugins[i] for i in wanted):
+            wanted |= testers
+        if len(wanted) >= 2 and not any(wanted <= members for members in bundled):
+            found.append(
+                f"language {language}: {', '.join(sorted(wanted))} are not all in one bundle "
+                f"(add a bundle for them to `bundles`)"
+            )
     return found
 
 
