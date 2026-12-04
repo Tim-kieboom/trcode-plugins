@@ -1,5 +1,18 @@
 {
   "format": 1,
+  "bundles": [
+    {
+      "id": "go",
+      "name": "Go bundle",
+      "description": "Syntax, tests and debugger for Go",
+      "members": [
+        "go-syntax",
+        "go-adapter",
+        "go-debug",
+        "test-ui"
+      ]
+    }
+  ],
   "plugins": [
     {
       "id": "git",

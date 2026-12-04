@@ -10,5 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: The bundle check
+        run: python3 scripts/test_check_index.py
       - name: The index reads, and every module has its hash
         run: python3 scripts/check_index.py --download
