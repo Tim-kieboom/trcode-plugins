@@ -32,6 +32,8 @@ python3 scripts/add_plugin.py you/trcode-plugin-hello --description "Says hello"
 python3 scripts/add_plugin.py you/trcode-plugin-hello                              # its next version
 ```
 
+A release that has the plugins of several (as `trcode-plugin-test` does: `go-adapter.manifest.toml` and `go_adapter.wasm` for each) is added one plugin at a time with `--manifest go-adapter.manifest.toml`. When a plugin joins a language's bundle, put it in the bundle in `index.json` first and then run the script: it checks the index it makes, which has to have both (a language whose plugins are not all in one bundle is refused, and so is a bundle with a member that is not listed), and both changes go in the same commit.
+
 It also works for a plugin that is only a language (a `[language]` table in its manifest and a tree-sitter grammar as its module). It reads the manifest of the latest release (`--tag vX.Y.Z` for another), downloads the module
 for its hash, picks the `description.md` or README link, keeps the last description for a new
 version, refuses a version that is listed already, checks the result like CI does and writes

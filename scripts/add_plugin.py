@@ -4,8 +4,10 @@
     python3 scripts/add_plugin.py Tim-kieboom/trcode-plugin-git            # the latest release
     python3 scripts/add_plugin.py Tim-kieboom/trcode-plugin-git --tag v0.2.1
     python3 scripts/add_plugin.py you/trcode-plugin-hello --description "Says hello"
+    python3 scripts/add_plugin.py Tim-kieboom/trcode-plugin-test --manifest go-adapter.manifest.toml
 
-The release must have `manifest.toml` and the module the manifest names as assets, as the
+The release must have `manifest.toml` (or the file `--manifest` names, for a release of several plugins)
+and the module the manifest names as assets, as the
 plugins' release workflows publish them: `wasm` for a plugin with code, or the grammar
 (`[language]` `grammar`) for a plugin that is only a language; `description.md` is optional.
 The entry's fields come from the manifest (the tags too), the hash is of the module as it is
@@ -63,7 +65,7 @@ def module_name(manifest):
 
 def build_entry(repo, tag, args, listed):
     base = f"https://github.com/{repo}/releases/download/{tag}"
-    manifest_bytes = get(f"{base}/manifest.toml", "the manifest")
+    manifest_bytes = get(f"{base}/{args.manifest}", "the manifest")
     manifest = tomllib.loads(manifest_bytes.decode("utf-8"))
     for key in ("id", "version", "abi"):
         if key not in manifest:
@@ -85,7 +87,7 @@ def build_entry(repo, tag, args, listed):
         "name": manifest.get("name", manifest["id"]),
         "description": description,
         "version": manifest["version"],
-        "manifest": f"{base}/manifest.toml",
+        "manifest": f"{base}/{args.manifest}",
         "module": f"{base}/{module_file}",
         "sha256": sha256,
         "abi": manifest["abi"],
@@ -120,6 +122,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("repo", help="owner/name of the plugin's repository")
     parser.add_argument("--tag", help="the release (default: the latest)")
+    parser.add_argument(
+        "--manifest",
+        default="manifest.toml",
+        help="the manifest asset of the release, when it has the plugins of several (such as go-adapter.manifest.toml)",
+    )
     parser.add_argument("--description", help="one line; the last listed one is kept for a new version")
     parser.add_argument("--readme", help="a link to a README, for a plugin without a description.md")
     parser.add_argument("--index", type=Path, default=ROOT / "index.json")
