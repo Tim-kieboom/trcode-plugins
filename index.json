@@ -882,6 +882,21 @@
         "go"
       ],
       "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-go-debug/v0.1.0/README.md"
+    },
+    {
+      "id": "python-debug",
+      "name": "Python Debugger",
+      "description": "Debugs Python files with debugpy",
+      "version": "0.1.0",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-python-debug/releases/download/v0.1.0/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-python-debug/releases/download/v0.1.0/python_debug.wasm",
+      "sha256": "0bb3a5b17bd2fec1616821b77788c3ba35f3a1235de6c9dd16fffb56b0d8169f",
+      "abi": "1.16",
+      "tags": [
+        "debugger",
+        "python"
+      ],
+      "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-python-debug/v0.1.0/README.md"
     }
   ]
 }
