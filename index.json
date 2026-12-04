@@ -2,6 +2,15 @@
   "format": 1,
   "bundles": [
     {
+      "id": "c",
+      "name": "C and C++ bundle",
+      "description": "Syntax and debugger for C and C++",
+      "members": [
+        "c-syntax",
+        "c-debug"
+      ]
+    },
+    {
       "id": "go",
       "name": "Go bundle",
       "description": "Syntax, tests and debugger for Go",
@@ -959,6 +968,22 @@
         "python"
       ],
       "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-test/v0.0.15/README.md"
+    },
+    {
+      "id": "c-debug",
+      "name": "C and C++ Debugger",
+      "description": "Debugs C and C++ files with lldb-dap: builds the file in front with the system compiler and stops at your breakpoints",
+      "version": "0.1.0",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-c-debug/releases/download/v0.1.0/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-c-debug/releases/download/v0.1.0/c_debug.wasm",
+      "sha256": "e0c131cd976d170271d65b8a664801a60a46da939e07cfb795fcea1ad1a9e754",
+      "abi": "1.16",
+      "tags": [
+        "debugger",
+        "c",
+        "c++"
+      ],
+      "readme": "https://raw.githubusercontent.com/Tim-kieboom/trcode-plugin-c-debug/v0.1.0/README.md"
     }
   ]
 }
