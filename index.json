@@ -560,6 +560,20 @@
       ]
     },
     {
+      "id": "sol-syntax",
+      "name": "Sol",
+      "description": "Syntax highlighting for Sol (.sol, .solc): the tree-sitter grammar and query; a language and no code",
+      "version": "0.0.3",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-sol-syntax/releases/download/v0.0.3/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-sol-syntax/releases/download/v0.0.3/sol.wasm",
+      "sha256": "3f4685dbf511b6be53e6bebbe7e5ae217a7f67e8573085143142934697583401",
+      "abi": "1.12",
+      "tags": [
+        "syntax",
+        "sol"
+      ]
+    },
+    {
       "id": "python-syntax",
       "name": "Python",
       "description": "Syntax highlighting for Python (.py, .pyi, .pyw): the tree-sitter grammar and query; a language and no code",
