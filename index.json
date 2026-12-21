@@ -135,6 +135,19 @@
       ]
     },
     {
+      "id": "git",
+      "name": "Git",
+      "description": "The changed files of the repository: stage, commit, fetch, pull and push, with buttons",
+      "version": "0.6.0",
+      "manifest": "https://github.com/Tim-kieboom/trcode-plugin-git/releases/download/v0.6.0/manifest.toml",
+      "module": "https://github.com/Tim-kieboom/trcode-plugin-git/releases/download/v0.6.0/git.wasm",
+      "sha256": "773ec505230318fa8c6955f942cc4ee8f884fed1bd2dc6a0981f4c6530298b3e",
+      "abi": "1.18",
+      "tags": [
+        "git"
+      ]
+    },
+    {
       "id": "markdown",
       "name": "Markdown Preview",
       "description": "A preview of the markdown file you edit, in a pane beside the editor",
